@@ -4,7 +4,7 @@
     import Card from './components/Card.vue';
     import { computed, onMounted, ref } from 'vue';
 
-    const score = ref(100);
+    const score = ref(0);
     const cardsData = ref([]);
 
     async function getCards() {
@@ -24,6 +24,19 @@
         }));
     });
 
+    function handleAnswer(status) {
+        if (status === 'success') {
+            score.value += 10;
+        } else {
+            score.value -= 4;
+        }
+    }
+
+    function restart() {
+        score.value = 0;
+        getCards();
+    }
+
     onMounted(() => {
         getCards();
     });
@@ -35,10 +48,10 @@
         <Score :value="score" /> 
     </header>
     <div class="cards">
-        <Card v-for="(card, idx) in dataModify" v-bind="card" :key="card.word" :index="++idx" />
+        <Card v-for="(card, idx) in dataModify" v-bind="card" :key="card.word" :index="++idx" @answer="handleAnswer" />
     </div>
     <div class="btn_wrapper">
-        <Button />
+        <Button @click="restart" />
     </div>
 </template>
 

@@ -15,6 +15,8 @@ import { ref, computed } from 'vue';
         index: Number
     });
 
+    const emit = defineEmits(['answer']);
+
     const initialState = ref(state);
     const initialStatus = ref(status);
 
@@ -24,6 +26,7 @@ import { ref, computed } from 'vue';
 
     function handleAnswerCard(status) {
         initialStatus.value = status;
+        emit('answer', status);
     }
 
     const dataModify = computed(() => {
