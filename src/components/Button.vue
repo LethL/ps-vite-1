@@ -1,7 +1,7 @@
 <script setup></script>
 
 <template>
-    <button class="button">Начать игру</button>
+    <button class="button">Начать заново</button>
 </template>
 
 <style scoped>
